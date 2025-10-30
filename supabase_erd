@@ -1,0 +1,18 @@
+// Supabase ERD
+digraph {
+	fact_transactions [label=fact_transactions]
+	dim_accounts [label=dim_accounts]
+	dim_users [label=dim_users]
+	dim_merchants [label=dim_merchants]
+	dim_devices [label=dim_devices]
+	dim_locations [label=dim_locations]
+	dim_beneficiaries [label=dim_beneficiaries]
+	dim_transaction_types [label=dim_transaction_types]
+	fact_transactions -> dim_accounts [label=account_id]
+	dim_accounts -> dim_users [label=user_id]
+	fact_transactions -> dim_merchants [label=merchant_id]
+	fact_transactions -> dim_devices [label=device_id]
+	fact_transactions -> dim_locations [label=location_id]
+	fact_transactions -> dim_beneficiaries [label=beneficiary_id]
+	fact_transactions -> dim_transaction_types [label=transaction_type_id]
+}
